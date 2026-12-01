@@ -26,6 +26,14 @@
   if (toggle) {
     toggle.addEventListener('click', function () {
       var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      // Fade the whole screen as one uniform wash, then let the
+      // normal per-element transitions take over again.
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('theme-switching');
+        window.setTimeout(function () {
+          root.classList.remove('theme-switching');
+        }, 350);
+      }
       apply(next, true);
     });
   }
