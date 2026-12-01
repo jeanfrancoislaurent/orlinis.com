@@ -1,0 +1,329 @@
+/* Orlinis — personal website.
+   Minimal single-page site. Layout, proportions and motion follow the
+   reference minimal personal site (warm paper background, 780px column,
+   Lora headlines, DM Sans body, DM Mono labels, quick .15s hovers),
+   with a dark green accent instead of purple and all-original text. */
+
+:root {
+  --bg: #f4efe4;
+  --bg2: #ede7d9;
+  --ink: #1c1a17;
+  --muted: #6a6050;
+  --faint: #706860;
+  --border: #ddd6c8;
+  --border-soft: #e8e2d6;
+  --accent: #166534;
+  --accent-soft: #1d7a41;
+  --selection-bg: #cdeeda;
+}
+
+[data-theme="dark"] {
+  --bg: #141210;
+  --bg2: #1d1b17;
+  --ink: #e8e2d6;
+  --muted: #8a8070;
+  --faint: #8c8070;
+  --border: #2a2820;
+  --border-soft: #232118;
+  --accent: #4ade80;
+  --accent-soft: #86efac;
+  --selection-bg: #14532d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  position: relative;
+  color: var(--ink);
+  background-color: var(--bg);
+  font-family: "DM Sans", "Helvetica Neue", sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::selection {
+  background: var(--selection-bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- Entrance: gentle fade-and-rise on load ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.main-nav,
+.hero-headline,
+.hero-bio,
+.site-footer {
+  animation: rise 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.hero-headline {
+  animation-delay: 0.06s;
+}
+
+.hero-bio {
+  animation-delay: 0.14s;
+}
+
+.site-footer {
+  animation-delay: 0.22s;
+}
+
+/* ---------- Nav ---------- */
+.main-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 48px 36px 36px;
+  max-width: 780px;
+  margin: 0 auto;
+  transition: background-color 0.3s ease;
+}
+
+.logo {
+  font-family: "Lora", serif;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.logo::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width 0.2s ease;
+}
+
+.logo:hover {
+  color: var(--ink);
+}
+
+.logo:hover::after {
+  width: 100%;
+}
+
+.logo:active {
+  opacity: 0.7;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+}
+
+/* ---------- Light / dark toggle: animated sun / moon ---------- */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  color: var(--faint);
+  line-height: 1;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.15s ease, border-color 0.2s ease,
+    background-color 0.3s ease, transform 0.15s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--accent);
+  border-color: var(--border);
+  background: var(--bg2);
+}
+
+.theme-toggle:active {
+  transform: scale(0.88);
+}
+
+.theme-toggle .icon {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  transition: opacity 0.35s ease,
+    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Light mode: show the moon (tap to go dark). Dark mode: show the sun. */
+.theme-toggle .icon-moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.theme-toggle .icon-sun {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.5);
+}
+
+[data-theme="dark"] .theme-toggle .icon-moon {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+
+[data-theme="dark"] .theme-toggle .icon-sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+/* ---------- Content ---------- */
+.content {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 36px;
+}
+
+.hero {
+  margin-bottom: 80px;
+}
+
+.hero-headline {
+  font-family: "Lora", serif;
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 0 0 16px;
+  max-width: 520px;
+  transition: color 0.3s ease;
+}
+
+.hero-bio {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.72;
+  margin: 0 0 20px;
+  max-width: 480px;
+  transition: color 0.3s ease;
+}
+
+.hero-bio a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+
+.hero-bio a:hover {
+  opacity: 0.7;
+  text-decoration: underline;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 780px;
+  margin: 56px auto 0;
+  padding: 28px 36px;
+  transition: background-color 0.3s ease;
+}
+
+.footer-copyright {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--faint);
+  transition: color 0.3s ease;
+}
+
+.footer-top {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--faint);
+  text-decoration: none;
+  transition: color 0.15s ease, opacity 0.15s ease;
+}
+
+.footer-top:hover {
+  color: var(--accent);
+}
+
+.footer-top:active {
+  opacity: 0.7;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 590px) {
+  .main-nav {
+    padding: 28px 24px 20px;
+  }
+
+  .content,
+  .site-footer {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .hero {
+    margin-bottom: 56px;
+  }
+
+  .hero-headline {
+    font-size: 30px;
+  }
+
+  .site-footer {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 16px;
+    padding-top: 28px;
+    padding-bottom: 20px;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
