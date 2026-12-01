@@ -277,16 +277,17 @@ body {
   font-size: 16px;
 }
 
-.book-author {
-  font-size: 14px;
-  color: var(--muted);
-}
-
-/* Book and author links: plain text colour, never red, never
-   underlined — they simply take you to the article on click. */
+/* Book links: plain text colour, never underlined — they turn
+   red on hover or press, and take you to the article on click. */
 .book-list a {
   color: inherit;
   text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.book-list a:hover,
+.book-list a:active {
+  color: var(--accent);
 }
 
 .book-date {
