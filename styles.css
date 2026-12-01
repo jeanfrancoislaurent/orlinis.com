@@ -282,6 +282,17 @@ body {
   color: var(--muted);
 }
 
+/* Book and author links: plain text colour, never red —
+   underline on hover is the only sign they are links. */
+.book-list a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.book-list a:hover {
+  text-decoration: underline;
+}
+
 .book-date {
   font-family: "DM Mono", monospace;
   font-size: 12px;
