@@ -20,6 +20,9 @@
     }
   }
 
+  // Sync the button label with the theme already set before paint.
+  apply(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+
   if (toggle) {
     toggle.addEventListener('click', function () {
       var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
