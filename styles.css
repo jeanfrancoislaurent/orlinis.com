@@ -277,6 +277,11 @@ body {
   font-size: 16px;
 }
 
+.book-author {
+  font-size: 14px;
+  color: var(--muted);
+}
+
 .book-date {
   font-family: "DM Mono", monospace;
   font-size: 12px;
