@@ -244,7 +244,7 @@ body {
 }
 
 /* ---------- Books ---------- */
-.book-year {
+.book-label {
   font-family: "DM Mono", monospace;
   font-size: 10px;
   text-transform: uppercase;
