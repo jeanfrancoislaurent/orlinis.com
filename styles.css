@@ -62,37 +62,6 @@ body {
   border-radius: 2px;
 }
 
-/* ---------- Entrance: gentle fade-and-rise on load ---------- */
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.main-nav,
-.hero-headline,
-.hero-bio,
-.site-footer {
-  animation: rise 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) both;
-}
-
-.hero-headline {
-  animation-delay: 0.06s;
-}
-
-.hero-bio {
-  animation-delay: 0.14s;
-}
-
-.site-footer {
-  animation-delay: 0.22s;
-}
-
 /* ---------- Nav ---------- */
 .main-nav {
   display: flex;
@@ -142,6 +111,25 @@ body {
 .nav-right {
   display: flex;
   align-items: center;
+  gap: 24px;
+}
+
+.nav-link {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--faint);
+  text-decoration: none;
+  transition: color 0.15s ease, opacity 0.15s ease;
+}
+
+.nav-link:hover {
+  color: var(--accent);
+}
+
+.nav-link:active {
+  opacity: 0.7;
 }
 
 /* ---------- Light / dark toggle: animated sun / moon ---------- */
