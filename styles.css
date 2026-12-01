@@ -83,27 +83,12 @@ body {
 
 .logo-mark {
   display: block;
-  height: 26px;
+  height: 22px;
   width: auto;
 }
 
-.logo::after {
-  content: "";
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 0;
-  height: 1px;
-  background: var(--accent);
-  transition: width 0.2s ease;
-}
-
 .logo:hover {
-  color: var(--ink);
-}
-
-.logo:hover::after {
-  width: 100%;
+  color: var(--accent);
 }
 
 .logo:active {
