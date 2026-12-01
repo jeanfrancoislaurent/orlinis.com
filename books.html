@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Books — Orlinis</title>
+  <meta name="description" content="Orlinis — books.">
+  <script>
+    // Set the theme before first paint so there is no flash on load.
+    // The choice lives in a cookie; with no cookie saved, light is default.
+    (function () {
+      try {
+        var m = document.cookie.match(/(?:^|; )orlinis-theme=(dark|light)/);
+        var t = m ? m[1] : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Lora:wght@500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23991b1b'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' fill='%23f4efe4' text-anchor='middle'%3EO%3C/text%3E%3C/svg%3E">
+</head>
+<body id="top">
+  <header>
+    <nav class="main-nav">
+      <a class="logo" href="/">Orlinis</a>
+      <div class="nav-right">
+        <a class="nav-link" href="/writing">Writing</a>
+        <a class="nav-link active" href="/books" aria-current="page">Books</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="content">
+    <section class="hero">
+      <h1 class="hero-headline">Books</h1>
+      <p class="book-year">2026</p>
+      <ul class="book-list">
+        <li><span class="book-title">The Picture of Dorian Gray</span><span class="book-date">28.8.2026</span></li>
+        <li><span class="book-title">The Stranger</span><span class="book-date">4.9.2026</span></li>
+        <li><span class="book-title">The Great Gatsby</span><span class="book-date">10.9.2026</span></li>
+        <li><span class="book-title">Frankenstein</span><span class="book-date">9.10.2026</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span class="footer-copyright">&copy; 2026-2026 Orlinis</span>
+    <div class="footer-links">
+      <a class="footer-link" href="/">Home</a>
+      <a class="footer-link" href="/writing">Writing</a>
+      <a class="footer-link" href="/books">Books</a>
+      <a class="footer-top" href="#top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
