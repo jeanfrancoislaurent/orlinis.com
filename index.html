@@ -9,12 +9,11 @@
   <meta property="og:description" content="As of now, I'm studying electrical engineering. My hobbies for now are physics, books and languages.">
   <script>
     // Set the theme before first paint so there is no flash on load.
+    // The choice lives in a cookie; with no cookie saved, light is default.
     (function () {
       try {
-        var t = localStorage.getItem('orlinis-theme');
-        if (!t) {
-          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        }
+        var m = document.cookie.match(/(?:^|; )orlinis-theme=(dark|light)/);
+        var t = m ? m[1] : 'light';
         document.documentElement.setAttribute('data-theme', t);
       } catch (e) {}
     })();

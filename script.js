@@ -1,5 +1,5 @@
 (function () {
-  var STORAGE_KEY = 'orlinis-theme';
+  var COOKIE_NAME = 'orlinis-theme';
   var toggle = document.getElementById('theme-toggle');
   var root = document.documentElement;
 
@@ -15,26 +15,8 @@
     }
     if (save) {
       try {
-        localStorage.setItem(STORAGE_KEY, theme);
-      } catch (e) {}
-    }
-  }
-
-  // If the visitor never picked a theme, follow the OS setting live.
-  function onSystemChange(e) {
-    try {
-      if (!localStorage.getItem(STORAGE_KEY)) {
-        apply(e.matches ? 'dark' : 'light', false);
-      }
-    } catch (err) {}
-  }
-
-  if (window.matchMedia) {
-    var mq = window.matchMedia('(prefers-color-scheme: dark)');
-    if (mq.addEventListener) {
-      mq.addEventListener('change', onSystemChange);
-    } else if (mq.addListener) {
-      mq.addListener(onSystemChange);
+        document.cookie = COOKIE_NAME + '=' + theme + '; max-age=31536000; path=/; SameSite=Lax';
+      } catch (err) {}
     }
   }
 
