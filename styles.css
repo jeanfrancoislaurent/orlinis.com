@@ -1,7 +1,7 @@
 /* Orlinis — personal website.
    Minimal single-page site. Layout, proportions and motion follow the
    reference minimal personal site (warm paper background, 780px column,
-   Lora headlines, DM Sans body, DM Mono labels, quick .15s hovers),
+   Times New Roman headlines, DM Sans body, DM Mono labels, quick .15s hovers),
    with a dark red accent instead of purple and all-original text. */
 
 :root {
@@ -212,7 +212,7 @@ body {
 }
 
 .hero-headline {
-  font-family: "Lora", serif;
+  font-family: "Times New Roman", Times, serif;
   font-size: 38px;
   font-weight: 600;
   line-height: 1.15;
@@ -274,7 +274,6 @@ body {
 }
 
 .book-title {
-  font-family: "Times New Roman", Times, serif;
   font-size: 16px;
 }
 
