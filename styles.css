@@ -2,7 +2,7 @@
    Minimal single-page site. Layout, proportions and motion follow the
    reference minimal personal site (white background, 780px column,
    Times New Roman headlines, DM Sans body, DM Mono labels, quick .15s hovers),
-   with a dark red accent instead of purple and all-original text. */
+   with a navy blue accent instead of purple and all-original text. */
 
 :root {
   --bg: #ffffff;
@@ -12,9 +12,9 @@
   --faint: #706860;
   --border: #ddd6c8;
   --border-soft: #e8e2d6;
-  --accent: #991b1b;
-  --accent-soft: #b91c1c;
-  --selection-bg: #fecaca;
+  --accent: #1e3a5f;
+  --accent-soft: #2c5282;
+  --selection-bg: #dbeafe;
 }
 
 [data-theme="dark"] {
@@ -25,9 +25,9 @@
   --faint: #8c8070;
   --border: #2a2820;
   --border-soft: #232118;
-  --accent: #f87171;
-  --accent-soft: #fca5a5;
-  --selection-bg: #450a0a;
+  --accent: #7ea6d8;
+  --accent-soft: #a8c4e4;
+  --selection-bg: #16283f;
 }
 
 * {
