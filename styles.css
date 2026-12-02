@@ -4,6 +4,25 @@
    Times New Roman headlines, DM Sans body, DM Mono labels, quick .15s hovers),
    with a navy blue accent instead of purple and all-original text. */
 
+/* Tinos is self-hosted so the Times face loads from the site itself —
+   Android has no Times New Roman, and a third-party font request
+   is one more thing that can fail to load. */
+@font-face {
+  font-family: "Tinos";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/tinos-latin-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Tinos";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/tinos-latin-700.woff2") format("woff2");
+}
+
 :root {
   --bg: #ffffff;
   --bg2: #f5f5f5;
