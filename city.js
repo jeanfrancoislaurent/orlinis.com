@@ -1,8 +1,9 @@
 /* Orlinis — interactive night city.
    An original pixel-art skyline drawn on a low-res canvas and scaled up
    with image-rendering: pixelated. Three building layers shift at
-   different rates as the pointer moves (parallax); windows twinkle and
-   the water shimmers. Drawn from scratch — no artwork copied. */
+   different rates as the pointer moves (parallax), windows twinkle, and
+   the pointer acts as a light: windows and water near it light up.
+   Drawn from scratch — no artwork copied. */
 (function () {
   var canvas = document.getElementById('city-canvas');
   if (!canvas) return;
@@ -93,16 +94,31 @@
     '....XXXX....'
   ];
 
+  /* Parallax targets and the light position (canvas pixels). */
   var tx = 0, ty = 0; /* target parallax, -1..1 */
   var cx = 0, cy = 0; /* current (smoothed) parallax */
+  var lightX = W * 0.5, lightY = H * 0.4;
+  var glx = lightX, gly = lightY;
   var lastPointer = 0;
+  var GLOW_R = 70;
 
   function onPointer(e) {
     tx = Math.max(-1, Math.min(1, (e.clientX / window.innerWidth) * 2 - 1));
     ty = Math.max(-1, Math.min(1, (e.clientY / window.innerHeight) * 2 - 1));
+    var rect = canvas.getBoundingClientRect();
+    lightX = Math.max(0, Math.min(W, ((e.clientX - rect.left) / rect.width) * W));
+    lightY = Math.max(0, Math.min(H, ((e.clientY - rect.top) / rect.height) * H));
     lastPointer = performance.now();
   }
   window.addEventListener('pointermove', onPointer, { passive: true });
+
+  /* 1 at the light, 0 at the edge of its radius and beyond. */
+  function glowAt(x, y) {
+    var dx = x - glx;
+    var dy = y - gly;
+    var d = Math.sqrt(dx * dx + dy * dy);
+    return d >= GLOW_R ? 0 : 1 - d / GLOW_R;
+  }
 
   function drawLayer(layer, color, winColor, ox, t) {
     var k, j;
@@ -114,12 +130,15 @@
       var b = layer[k];
       for (j = 0; j < b.wins.length; j++) {
         var wn = b.wins[j];
+        var g = glowAt(wn.x + ox, wn.y);
         if (wn.lit) {
-          ctx.globalAlpha = 0.55 + 0.45 * (0.5 + 0.5 * Math.sin(t / 700 + wn.p));
+          var base = 0.55 + 0.45 * (0.5 + 0.5 * Math.sin(t / 700 + wn.p));
+          ctx.globalAlpha = Math.min(1, base + g * 0.6);
           ctx.fillStyle = winColor;
         } else {
-          ctx.globalAlpha = 0.16;
-          ctx.fillStyle = '#7ea6d8';
+          /* Dark windows switch on when the light passes over them. */
+          ctx.globalAlpha = 0.16 + g * 0.75;
+          ctx.fillStyle = winColor;
         }
         ctx.fillRect(wn.x + ox, wn.y, 3, 4);
       }
@@ -170,23 +189,39 @@
     ctx.fillRect(0, 168, W, 12);
     for (r = 0; r < reflections.length; r++) {
       var rf = reflections[r];
-      ctx.globalAlpha = 0.22 + 0.18 * (0.5 + 0.5 * Math.sin(t / 800 + rf.p));
+      var g = glowAt(rf.x + Math.round(cx * 7) + rf.w / 2, 172);
+      ctx.globalAlpha = Math.min(1, 0.22 + 0.18 * (0.5 + 0.5 * Math.sin(t / 800 + rf.p)) + g * 0.7);
       ctx.fillStyle = '#2e7f8f';
       ctx.fillRect(rf.x + Math.round(cx * 7), 171, rf.w, 2);
       ctx.fillRect(rf.x + 4 + Math.round(cx * 7), 175, Math.max(4, rf.w - 8), 2);
     }
     ctx.globalAlpha = 1;
+
+    /* Soft halo around the light, so the glow reads as light. */
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    var halo = ctx.createRadialGradient(glx, gly, 0, glx, gly, GLOW_R);
+    halo.addColorStop(0, 'rgba(255, 220, 150, 0.16)');
+    halo.addColorStop(1, 'rgba(255, 220, 150, 0)');
+    ctx.fillStyle = halo;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
   }
 
   function frame(t) {
     var now = performance.now();
     if (now - lastPointer > 3000) {
-      /* No pointer for a while: gentle idle sway so it never sits dead. */
+      /* No pointer for a while: gentle idle sway, and the light drifts
+         slowly across the skyline so the effect never sits dead. */
       tx = Math.sin(now / 3500) * 0.35;
       ty = Math.cos(now / 4200) * 0.2;
+      lightX = W * (0.5 + 0.35 * Math.sin(now / 4000));
+      lightY = H * (0.35 + 0.2 * Math.cos(now / 5200));
     }
     cx += (tx - cx) * 0.06;
     cy += (ty - cy) * 0.06;
+    glx += (lightX - glx) * 0.08;
+    gly += (lightY - gly) * 0.08;
     draw(t);
     requestAnimationFrame(frame);
   }
