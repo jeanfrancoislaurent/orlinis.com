@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="auto">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,47 +8,57 @@
   <meta name="robots" content="noindex">
   <script>
     // Set the theme before first paint so there is no flash on load.
-    // The choice lives in a cookie; with no cookie saved, light is default.
+    // The choice lives in a cookie; with no cookie saved, Auto is
+    // default and follows the device's light/dark setting.
     (function () {
       try {
-        var m = document.cookie.match(/(?:^|; )orlinis-theme=(dark|light)/);
-        var t = m ? m[1] : 'light';
+        var m = document.cookie.match(/(?:^|; )orlinis-theme=(auto|dark|light)/);
+        var t = m ? m[1] : 'auto';
         document.documentElement.setAttribute('data-theme', t);
       } catch (e) {}
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e3a5f'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' fill='%23ffffff' text-anchor='middle'%3EO%3C/text%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233e18d3'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' fill='%23ffffff' text-anchor='middle'%3EO%3C/text%3E%3C/svg%3E">
 </head>
 <body id="top">
-  <header>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
     <nav class="main-nav">
       <a class="logo" href="/">Orlinis</a>
-      <div class="nav-right">
-        <a class="nav-link active" href="/writing" aria-current="page">Writing</a>
-        <a class="nav-link" href="/books">Books</a>
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
-          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-        </button>
-      </div>
+      <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="menu-panel">Menu</button>
     </nav>
+    <div class="menu-panel" id="menu-panel" hidden>
+      <div class="menu-panel-inner">
+        <a class="menu-link" href="/writing" aria-current="page">Writing</a>
+        <a class="menu-link" href="/projects">Projects</a>
+        <a class="menu-link" href="/books">Books</a>
+        <div class="theme-row" role="group" aria-label="Theme">
+          <button class="theme-pill" type="button" data-theme-choice="auto" aria-pressed="true">Auto</button>
+          <button class="theme-pill" type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+          <button class="theme-pill" type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+        </div>
+      </div>
+    </div>
   </header>
 
-  <main class="content">
-    <section class="hero">
+  <main class="content" id="main">
+    <section class="page-head">
       <h1 class="hero-headline">Writing</h1>
+      <p class="page-subtitle">0 posts.</p>
     </section>
+    <p class="empty-note">No posts yet.</p>
   </main>
 
   <footer class="site-footer">
-    <span class="footer-copyright">&copy; 2026-2026 Orlinis</span>
+    <span class="footer-copyright">&copy; 2026 Orlinis</span>
     <div class="footer-links">
       <a class="footer-link" href="/">Home</a>
       <a class="footer-link" href="/writing">Writing</a>
+      <a class="footer-link" href="/projects">Projects</a>
       <a class="footer-link" href="/books">Books</a>
       <a class="footer-top" href="#top">Back to top &uarr;</a>
     </div>

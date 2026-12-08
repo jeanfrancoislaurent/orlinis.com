@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects — Orlinis</title>
+  <meta name="description" content="Orlinis — projects.">
+  <meta name="robots" content="noindex">
+  <script>
+    // Set the theme before first paint so there is no flash on load.
+    // The choice lives in a cookie; with no cookie saved, Auto is
+    // default and follows the device's light/dark setting.
+    (function () {
+      try {
+        var m = document.cookie.match(/(?:^|; )orlinis-theme=(auto|dark|light)/);
+        var t = m ? m[1] : 'auto';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233e18d3'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' fill='%23ffffff' text-anchor='middle'%3EO%3C/text%3E%3C/svg%3E">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="main-nav">
+      <a class="logo" href="/">Orlinis</a>
+      <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="menu-panel">Menu</button>
+    </nav>
+    <div class="menu-panel" id="menu-panel" hidden>
+      <div class="menu-panel-inner">
+        <a class="menu-link" href="/writing">Writing</a>
+        <a class="menu-link" href="/projects" aria-current="page">Projects</a>
+        <a class="menu-link" href="/books">Books</a>
+        <div class="theme-row" role="group" aria-label="Theme">
+          <button class="theme-pill" type="button" data-theme-choice="auto" aria-pressed="true">Auto</button>
+          <button class="theme-pill" type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+          <button class="theme-pill" type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="content" id="main">
+    <section class="page-head">
+      <h1 class="hero-headline">Projects</h1>
+      <p class="page-subtitle">1 project.</p>
+    </section>
+    <a class="project-card" href="https://social-app-644e.vercel.app">
+      <h2 class="project-name">Orlinis</h2>
+      <p class="project-desc">Open source. Find your people through taste — rank the movies, series, books, songs and albums you love, get matched with people who love the same, and chat them directly.</p>
+    </a>
+  </main>
+
+  <footer class="site-footer">
+    <span class="footer-copyright">&copy; 2026 Orlinis</span>
+    <div class="footer-links">
+      <a class="footer-link" href="/">Home</a>
+      <a class="footer-link" href="/writing">Writing</a>
+      <a class="footer-link" href="/projects">Projects</a>
+      <a class="footer-link" href="/books">Books</a>
+      <a class="footer-top" href="#top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
